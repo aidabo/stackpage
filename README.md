@@ -115,7 +115,7 @@ GhostとFrontendを含むEstate全体の構築・起動は、[ローカル全体
 
 ```bash
 cd ~/work/legacy/06-stackpage
-yarn install
+yarn install --frozen-lockfile   # yarn.lock は git に入っている。版を 01-ghost-front とそろえる
 yarn build:lib       # tsc の型検査のあと dist/lib を作る。ホストはこれを読む
 yarn test:runtime    # ランタイムのテストをまとめて動かす
 ```

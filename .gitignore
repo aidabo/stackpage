@@ -37,8 +37,7 @@ node_modules/
 .pnp.*
 .pnp.js
 
-# Lockfiles
-yarn.lock
+# Lockfiles（yarn.lock は git に入れる。2026-12-04、01-ghost-front と csstype などの版をそろえるため）
 package-lock.json
 pnpm-lock.yaml
 
