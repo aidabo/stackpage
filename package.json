@@ -45,7 +45,8 @@
         "test:fold-fixture": "vite-node tests/fold-post-demo.runtime.test.ts",
         "test:realestate-fixture": "vite-node tests/realestate-demo.runtime.test.ts",
         "test:media-fixture": "vite-node tests/media-location-demo.runtime.test.ts",
-        "test:runtime": "yarn test:binding && yarn test:param-resolver && yarn test:dynamic-params && yarn test:reactive-params && yarn test:page-interactions && yarn test:communication && yarn test:component-map && yarn test:shared-input && yarn test:preview-mode && yarn test:schema-formats && yarn test:lifecycle && yarn test:page-state && yarn test:demo-fixture && yarn test:fold-fixture && yarn test:media-fixture && yarn test:realestate-fixture",
+        "test:pick-asset": "vite-node tests/pick-existing-asset.runtime.test.ts",
+        "test:runtime": "yarn test:binding && yarn test:param-resolver && yarn test:dynamic-params && yarn test:reactive-params && yarn test:page-interactions && yarn test:communication && yarn test:component-map && yarn test:shared-input && yarn test:preview-mode && yarn test:schema-formats && yarn test:pick-asset && yarn test:lifecycle && yarn test:page-state && yarn test:demo-fixture && yarn test:fold-fixture && yarn test:media-fixture && yarn test:realestate-fixture",
         "test:demo-fixture": "vite-node tests/jsonserver-demo.runtime.test.ts",
         "jsonserver": "npx json-server --watch ./data/db.json --port 3500"
     },

@@ -14,7 +14,7 @@ import { useWidgetProps } from "./StackPageWidgetProps";
 import { DataTab } from "./DataTab";
 import { JsonTab } from "./JsonTab";
 import { generateSchemaFromCurrentProps } from "./PropertyTypeUtils";
-import { CustomActionFn, FileUploadFn } from "..";
+import { CustomActionFn, FileUploadFn, PickExistingAssetFn } from "..";
 import { ArrayBindingUtils } from "../utils/ArrayBindingUtils";
 import { InteractionRule } from "../utils/componentCommunication";
 import {
@@ -51,6 +51,7 @@ const DialogLoadingFallback = () => (
 
 interface PropertiesTabProps {
   onFileUpload?: FileUploadFn;
+  onPickExistingAsset?: PickExistingAssetFn;
   onCustomAction?: CustomActionFn;
   componentPropsProvider?: ComponentPropsProvider;
 }
@@ -59,6 +60,7 @@ type PropertiesSubTab = "form" | "event" | "json";
 
 export const PropertiesTab = ({
   onFileUpload,
+  onPickExistingAsset,
   componentPropsProvider,
 }: PropertiesTabProps) => {
   const {
@@ -547,6 +549,7 @@ export const PropertiesTab = ({
             currentProps={componentPropsWithSchemaOptions}
             onPropertyChange={handlePropertyChange}
             onFileUpload={onFileUpload}
+            onPickExistingAsset={onPickExistingAsset}
             setSelectedInstance={setSelectedInstance}
             setSelectedComponent={setSelectedComponent}
             componentSchema={componentSchema as any}
