@@ -222,6 +222,25 @@ export type FileUploadFn = (
   props?: FileUploadOptions,
 ) => Promise<string>;
 
+/** Asset chosen from the host's gallery for a file field. */
+export interface PickedAsset {
+  url: string;
+  fileName?: string;
+  mimeType?: string;
+}
+
+/**
+ * Let the host show its own picker (e.g. a gallery of already uploaded files)
+ * for a file field. Resolve null when the user closes the picker.
+ */
+export type PickExistingAssetFn = (props: {
+  fileType: "image" | "video" | "audio" | "file";
+  acceptTypes: string;
+  fieldName: string;
+  componentType: string;
+  currentUrl: string;
+}) => Promise<PickedAsset | null>;
+
 /**
  * if component field name include "action", call this function
  */

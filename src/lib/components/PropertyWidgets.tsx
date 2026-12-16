@@ -11,6 +11,8 @@ import {
 } from "./PropertyTypeUtils";
 import ColorPickerPopover from "./ColorPickerPopover";
 import { normalizeDateInputValue } from "../utils/dateValueNormalization";
+import { applyPickedAsset, toPickFileType } from "../utils/pickExistingAsset";
+import { useT } from "./StackI18nProvider";
 
 const toFileWidgetValue = (value: unknown): string =>
   typeof value === "string" ? value : "";
@@ -173,6 +175,7 @@ export const CustomFieldTemplate = (props: any) => {
 
 // Enhanced file upload widget that works for all file types
 export const FileWidget = (props: any) => {
+  const t = useT();
   const [uploading, setUploading] = React.useState(false);
   const [currentValue, setCurrentValue] = React.useState(() =>
     toFileWidgetValue(props.value)
@@ -295,6 +298,26 @@ export const FileWidget = (props: any) => {
     currentValue,
   );
 
+  const handlePickExisting = async () => {
+    if (!props.onPickExistingAsset) return;
+    try {
+      const picked = await props.onPickExistingAsset({
+        fileType: toPickFileType(fileType),
+        acceptTypes,
+        fieldName: props.name,
+        currentUrl: currentValue,
+      });
+      applyPickedAsset(picked, {
+        setCurrentValue,
+        setSelectedFileName,
+        onChange: props.onChange,
+        onUploadComplete: props.onUploadComplete,
+      });
+    } catch (error) {
+      console.error("Choose from gallery failed:", error);
+    }
+  };
+
   // Extract file name from URL for display
   const getDisplayFileName = () => {
     if (selectedFileName) return selectedFileName;
@@ -345,6 +368,16 @@ export const FileWidget = (props: any) => {
               className="flex-shrink-0 px-4 py-3 bg-gray-500 text-white rounded-lg text-sm hover:bg-gray-600 transition-colors whitespace-nowrap"
             >
               Clear
+            </button>
+          )}
+          {props.onPickExistingAsset && (
+            <button
+              type="button"
+              onClick={handlePickExisting}
+              disabled={uploading}
+              className="flex-shrink-0 px-4 py-3 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition-colors whitespace-nowrap disabled:opacity-50"
+            >
+              {t("Choose from gallery")}
             </button>
           )}
         </div>
@@ -817,6 +850,7 @@ export const ArrayOfObjectsWidget = (props: any) => {
 
   // Updated SimpleFileWidget for ArrayOfObjectsWidget - FIXED FUNCTION SIGNATURE
   const SimpleFileWidget = (fileProps: any) => {
+    const t = useT();
     const [currentValue, setCurrentValue] = React.useState(() =>
       toFileWidgetValue(fileProps.value)
     );
@@ -945,6 +979,25 @@ export const ArrayOfObjectsWidget = (props: any) => {
       currentValue,
     );
 
+    const handlePickExisting = async () => {
+      if (!fileProps.onPickExistingAsset) return;
+      try {
+        const picked = await fileProps.onPickExistingAsset({
+          fileType: toPickFileType(fileType),
+          acceptTypes,
+          fieldName: fileProps.name,
+          currentUrl: currentValue,
+        });
+        applyPickedAsset(picked, {
+          setCurrentValue,
+          setSelectedFileName,
+          onChange: fileProps.onChange,
+        });
+      } catch (error) {
+        console.error("Choose from gallery failed:", error);
+      }
+    };
+
     return (
       <div className="space-y-3 w-full">
         {/* URL Input */}
@@ -964,6 +1017,16 @@ export const ArrayOfObjectsWidget = (props: any) => {
                 className="flex-shrink-0 px-3 py-2 bg-gray-500 text-white rounded text-sm hover:bg-gray-600 transition-colors whitespace-nowrap"
               >
                 Clear
+              </button>
+            )}
+            {fileProps.onPickExistingAsset && (
+              <button
+                type="button"
+                onClick={handlePickExisting}
+                disabled={uploading}
+                className="flex-shrink-0 px-3 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700 transition-colors whitespace-nowrap disabled:opacity-50"
+              >
+                {t("Choose from gallery")}
               </button>
             )}
           </div>
@@ -1225,6 +1288,7 @@ export const ArrayOfObjectsWidget = (props: any) => {
             value={value}
             onChange={onChange}
             onFileUpload={props.onFileUpload}
+            onPickExistingAsset={props.onPickExistingAsset}
             schema={schema}
             name={key}
           />

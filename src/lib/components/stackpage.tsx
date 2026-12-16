@@ -51,6 +51,7 @@ import {
   LoadLayoutFn,
   SaveLayoutFn,
   FileUploadFn,
+  PickExistingAssetFn,
   CustomActionFn,
 } from "./stackoptions";
 
@@ -148,6 +149,8 @@ export interface StackPageProps {
   componentCatalogProvider?: ComponentCatalogProvider;
   componentPropsProvider?: ComponentPropsProvider;
   onFileUpload?: FileUploadFn;
+  /** Optional: show "Choose from gallery" on file fields and let the host pick an existing asset. */
+  onPickExistingAsset?: PickExistingAssetFn;
   onCustomAction?: CustomActionFn;
 
   options?: StackPageOptions;
@@ -365,6 +368,7 @@ const StackPageContent = ({
   componentPropsProvider,
   gobackList,
   onFileUpload,
+  onPickExistingAsset,
   onCustomAction,
   getHostDataSources,
   children,
@@ -1544,6 +1548,7 @@ const StackPageContent = ({
                       >
                         <PropertiesTabLazy
                           onFileUpload={onFileUpload}
+                          onPickExistingAsset={onPickExistingAsset}
                           onCustomAction={onCustomAction}
                           componentPropsProvider={componentPropsProvider}
                         />

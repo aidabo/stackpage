@@ -24,7 +24,7 @@ import {
   getFileType,
   getFileAccept,
 } from "./PropertyTypeUtils";
-import { FileUploadFn } from "..";
+import { FileUploadFn, PickExistingAssetFn } from "..";
 import { useStackPage } from "./StackPageContext";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { get } from "../utils/get";
@@ -73,6 +73,7 @@ interface DataTabProps {
   currentProps: any;
   onPropertyChange: (data: any) => void;
   onFileUpload?: FileUploadFn;
+  onPickExistingAsset?: PickExistingAssetFn;
   setSelectedInstance: (instance: any) => void;
   setSelectedComponent: (component: string | null) => void;
   componentSchema: any;
@@ -89,6 +90,7 @@ export const DataTab: React.FC<DataTabProps> = ({
   //currentProps,
   onPropertyChange,
   onFileUpload,
+  onPickExistingAsset,
   setSelectedInstance,
   setSelectedComponent,
   componentSchema,
@@ -472,6 +474,12 @@ export const DataTab: React.FC<DataTabProps> = ({
             }
             : undefined
         }
+        onPickExistingAsset={
+          onPickExistingAsset
+            ? (pickProps: Omit<Parameters<PickExistingAssetFn>[0], "componentType">) =>
+              onPickExistingAsset({ ...pickProps, componentType })
+            : undefined
+        }
       />
     ),
     CustomSelectWidget: (props: any) => (
@@ -507,6 +515,12 @@ export const DataTab: React.FC<DataTabProps> = ({
                 },
               });
             }
+            : undefined
+        }
+        onPickExistingAsset={
+          onPickExistingAsset
+            ? (pickProps: Omit<Parameters<PickExistingAssetFn>[0], "componentType">) =>
+              onPickExistingAsset({ ...pickProps, componentType })
             : undefined
         }
       />
